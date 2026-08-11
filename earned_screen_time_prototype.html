@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Earned</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f7;color:#111}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:18px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-size:28px;font-weight:800}.pill{background:#fff;border:1px solid #ddd;border-radius:20px;padding:8px 12px;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0000000a}
+.balance{font-size:42px;font-weight:800}.muted{color:#6b6b70}.small{font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:0;border-radius:14px;padding:12px 15px;font-weight:750;font-size:15px;background:#111;color:#fff}.btn.secondary{background:#eee;color:#111}.btn.green{background:#167a3f}.btn.red{background:#e9e9ed;color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.activity{padding:15px;border:1px solid #ddd;border-radius:16px;background:#fff;text-align:left}
+.activity b{display:block;margin-bottom:5px}.emoji{font-size:24px}
+.progress{height:10px;background:#e5e5e8;border-radius:10px;overflow:hidden;margin-top:10px}.bar{height:100%;width:65%;background:#111}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffeb;border-top:1px solid #ddd;display:flex;justify-content:center;gap:8px;padding:10px 12px env(safe-area-inset-bottom)}
+nav button{background:none;border:0;padding:8px 16px;border-radius:12px;font-weight:700}.active{background:#eee}
+.hidden{display:none}.request{border-left:5px solid #111}.tag{font-size:12px;background:#eee;padding:5px 8px;border-radius:10px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">Earned</div><div class="pill">🔥 <span id="streak">7</span> day streak</div></header>
+
+<section id="home">
+<div class="card">
+<div class="muted">Available screen time</div>
+<div><span class="balance" id="balance">35</span> <b>min</b></div>
+<div class="progress"><div class="bar" id="progress"></div></div>
+<div class="small muted" style="margin-top:8px">Daily max: 90 min</div>
+</div>
+
+<div class="card">
+<div class="row"><div><b>Today's progress</b><div class="muted small">Keep building your streak.</div></div><span class="tag">3/5 goals</span></div>
+</div>
+
+<div class="card">
+<h3>Earn screen time</h3>
+<div class="grid">
+<button class="activity" onclick="earn('📚','Homework / studying',10)"><span class="emoji">📚</span><b>Homework</b><span class="muted">30 min → +10</span></button>
+<button class="activity" onclick="earn('⚽','Sports / soccer',10)"><span class="emoji">⚽</span><b>Sports</b><span class="muted">30 min → +10</span></button>
+<button class="activity" onclick="earn('🏃','Workout',10)"><span class="emoji">🏃</span><b>Workout</b><span class="muted">30 min → +10</span></button>
+<button class="activity" onclick="earn('📖','Reading',10)"><span class="emoji">📖</span><b>Reading</b><span class="muted">30 min → +10</span></button>
+<button class="activity" onclick="earn('🧹','Chores',5)"><span class="emoji">🧹</span><b>Chores</b><span class="muted">20 min → +5</span></button>
+<button class="activity" onclick="earn('📵','Phone-free',5)"><span class="emoji">📵</span><b>Phone-free</b><span class="muted">30 min → +5</span></button>
+<button class="activity" onclick="earn('🌳','Outside time',10)"><span class="emoji">🌳</span><b>Outside</b><span class="muted">30 min → +10</span></button>
+<button class="activity" onclick="earn('🌙','Bedtime routine',15)"><span class="emoji">🌙</span><b>Bedtime</b><span class="muted">Complete → +15</span></button>
+</div>
+</div>
+</section>
+
+<section id="requests" class="hidden">
+<div class="card"><h2>Requests</h2><div class="muted">Friends approve or deny earned-time requests.</div></div>
+<div id="requestsList">
+<div class="card request">
+<div class="row"><div><b>Alex</b><div class="muted">⚽ 30 min soccer</div></div><strong>+10 min</strong></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn green" onclick="approve(this)">Approve</button><button class="btn secondary" onclick="deny(this)">Deny</button></div>
+</div>
+<div class="card request">
+<div class="row"><div><b>Sam</b><div class="muted">📚 45 min homework</div></div><strong>+15 min</strong></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn green" onclick="approve(this)">Approve</button><button class="btn secondary" onclick="deny(this)">Deny</button></div>
+</div>
+</div>
+</section>
+
+<section id="friends" class="hidden">
+<div class="card"><div class="row"><div><h2 style="margin:0">Friends</h2><div class="muted">Your group</div></div><button class="btn" onclick="invite()">Invite</button></div></div>
+<div class="card"><div class="row"><div><b>Julian (you)</b><div class="muted">Today: 35 min earned</div></div><span>🔥 7</span></div></div>
+<div class="card"><div class="row"><div><b>Alex</b><div class="muted">Today: 40 min earned</div></div><span>🔥 12</span></div></div>
+<div class="card"><div class="row"><div><b>Sam</b><div class="muted">Today: 25 min earned</div></div><span>🔥 8</span></div></div>
+<div class="card"><div class="row"><div><b>Maya</b><div class="muted">Today: 50 min earned</div></div><span>🔥 19</span></div></div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card"><h2>Rules</h2>
+<p>📚 Homework: 30 min → 10 min</p><p>⚽ Sports: 30 min → 10 min</p><p>🏃 Workout: 30 min → 10 min</p><p>📵 Phone-free: 30 min → 5 min</p><p>🌙 Bedtime: +15 min next day</p>
+<button class="btn secondary" onclick="alert('Prototype: custom rules will be added here.')">Customize activities</button></div>
+<div class="card"><h3>App blocking</h3><div class="muted">Prototype note: actual iPhone app blocking requires Apple's Screen Time/Family Controls APIs. This prototype manages the rules, requests and balances.</div></div>
+</section>
+</div>
+
+<nav>
+<button class="active" onclick="tab('home',this)">🏠 Home</button>
+<button onclick="tab('requests',this)">🔔 Requests</button>
+<button onclick="tab('friends',this)">👥 Friends</button>
+<button onclick="tab('settings',this)">⚙️ Settings</button>
+</nav>
+
+<script>
+let balance=35;
+function update(){document.getElementById('balance').textContent=balance;document.getElementById('progress').style.width=Math.min(balance/90*100,100)+'%'}
+function earn(e,name,min){if(balance+min>90){alert('Daily maximum is 90 minutes.');return} alert(e+' '+name+' completed!\\n\\nRequest +'+min+' minutes from your friends for approval.');}
+function approve(btn){btn.parentElement.parentElement.remove();alert('Approved! In the full app, the approved minutes would be added to the friend’s balance.')}
+function deny(btn){btn.parentElement.parentElement.remove();alert('Denied. The request was not approved.')}
+function invite(){alert('Prototype: this would create a private invite link/code for your group.')}
+function tab(id,el){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+update();
+</script>
+</body>
+</html>
